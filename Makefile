@@ -11,11 +11,11 @@ help:
 verify:
 	python3 -I -B scripts/verify.py
 
-build:
+build: verify
 	bash scripts/build.sh
 
-smoke: verify build
+smoke: build
 	python3 -I -B scripts/reproduce.py --rounds 1
 
-reproduce: verify build
+reproduce: build
 	python3 -I -B scripts/reproduce.py --rounds 10

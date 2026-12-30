@@ -1,5 +1,7 @@
 """Check the published figures offline, independently of the analysis script."""
 import csv
+import hashlib
+import json
 import re
 import unittest
 from decimal import Decimal
@@ -7,6 +9,7 @@ from pathlib import Path
 from statistics import median
 
 REFERENCE = Path(__file__).resolve().parents[1] / "reference"
+BUILD = REFERENCE / "build"
 MAIN = REFERENCE / "results"
 CLOSE = REFERENCE / "close-check" / "results"
 # Median longest gap, close-check median longest gap, median batch delivery p95 (ms).
@@ -18,9 +21,56 @@ EXPECTED = {
     "3.4.11-flag": ("102.9", "106.9", "0.555"),
     "3.5.2":       ("102.55", "101.9", "0.27"),
 }
+PROXIES = set(EXPECTED) - {"direct"}
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_source_pins(self):
+        versions = {arm.removesuffix("-flag") for arm in PROXIES}
+        archives = {f"haproxy-{v}.tar.gz" for v in versions}
+        records = list(BUILD.glob("*.tar.gz.sha256"))
+        self.assertCountEqual([p.stem for p in records], archives)
+        pins = (REFERENCE.parent / "scripts/sources.sha256").read_text().splitlines()
+        self.assertCountEqual(pins, [p.read_text().strip() for p in records])
+        self.assertCountEqual([line.split()[1] for line in pins], archives)
+
+    def test_recorded_builds(self):
+        tool = "haproxy-3.5.2/dev/sse-latency/sse-latency"
+        hashes = (BUILD / "benchmark.sha256").read_text().splitlines()
+        tools = {name: digest for digest, name in (line.split() for line in hashes)}
+        for root in (MAIN, CLOSE):
+            lines = (root / "commands.jsonl").read_text().splitlines()
+            header, *commands = map(json.loads, lines)
+            probe = root.parent / "sse_probe.py"
+            self.assertEqual(header["probe_hash"], hashlib.sha256(probe.read_bytes()).hexdigest())
+            self.assertEqual(header["tool_hash"], tools[tool])
+            builds = [cmd for cmd in commands if "arm" in cmd]
+            self.assertCountEqual([cmd["arm"] for cmd in builds], PROXIES)
+            for cmd in builds:
+                arm = cmd["arm"]
+                version = arm.removesuffix("-flag")
+                digest, name = (BUILD / f"binary-{version}.sha256").read_text().split()
+                self.assertEqual(name, f"haproxy-{version}/haproxy")
+                self.assertEqual(cmd["sha256"], digest, (root, arm))
+                config = root / "config" / f"{arm}.cfg"
+                self.assertEqual(cmd["config_sha256"], hashlib.sha256(config.read_bytes()).hexdigest())
+
+    def test_only_port_and_flag_vary(self):
+        base = (MAIN / "config/3.4.6.cfg").read_text()
+        flag = "    option http-no-delay\n"
+        self.assertNotIn("http-no-delay", base)
+        for root in (MAIN, CLOSE):
+            configs = list((root / "config").glob("*.cfg"))
+            self.assertCountEqual([p.stem for p in configs], PROXIES)
+            for path in configs:
+                text = path.read_text()
+                self.assertEqual(text.count(flag), int(path.stem.endswith("-flag")), path)
+                normalised, count = re.subn(
+                    r"(?m)^    bind 127\.0\.0\.1:\d+$", "    bind 127.0.0.1:18801", text
+                )
+                self.assertEqual(count, 1, path)
+                self.assertEqual(normalised.replace(flag, ""), base, path)
+
     def summary(self, root):
         with (root / "summary.csv").open(newline="", encoding="utf-8") as file:
             rows = list(csv.DictReader(file))
@@ -67,6 +117,9 @@ class EvidenceTests(unittest.TestCase):
             for arm, row in self.summary(root).items():
                 with self.subTest(root=root, arm=arm):
                     runs = [self.trace(root, arm, i) for i in range(1, 11)]
+                    if root == MAIN:
+                        grouped = sum(times[4] - times[2] < 1 for times, _ in runs)
+                        self.assertEqual(grouped, 10 if arm == "3.4.6" else 0)
                     longest = [max(gaps) for _, gaps in runs]
                     self.assertEqual(median(longest), Decimal(EXPECTED[arm][index]))
                     self.check_stats(row, "python", "max_gap", longest)
