@@ -1,0 +1,88 @@
+{"utc": "2026-12-30T05:42:18.645026+00:00", "seed": 304035, "system": "Linux-6.18.64-x86_64-with-glibc2.41", "python": "3.12.16", "tool_hash": "99eb307b2ef89fcc5d08273f78c6abbb384b066149c0c183a5da31ecf32df4e5", "probe_hash": "9a53b0c45770075751294faaffe78ce17ec1f873e88001ce24c6837a3c338570", "rounds": 10}
+{"utc": "2026-12-30T05:42:18.645339+00:00", "cmd": ["<python>/bin/python3", "-u", "<repo>/reference/close-check/sse_probe.py", "serve", "--port", "18765"], "output": "python/source.log"}
+{"utc": "2026-12-30T05:42:18.782136+00:00", "arm": "3.4.6", "version": "HAProxy version 3.4.6-56332c5 2026/09/28 - https://haproxy.org/", "sha256": "1def2b84763e9454104ebfd82970eab4cd2fdf182a7c2584dcfab8d152a9ea5d", "config_sha256": "3a423d9b2a8fe6280bdd558039b658ebe49327363cfb285b046855db6341e47d"}
+{"utc": "2026-12-30T05:42:18.782459+00:00", "cmd": ["<build>/haproxy-3.4.6/haproxy", "-c", "-f", "<repo>/reference/close-check/results/config/3.4.6.cfg"], "output": "proxy/3.4.6.check.log"}
+{"utc": "2026-12-30T05:42:18.798672+00:00", "cmd": ["<build>/haproxy-3.4.6/haproxy", "-db", "-f", "<repo>/reference/close-check/results/config/3.4.6.cfg"], "output": "proxy/3.4.6.log"}
+{"utc": "2026-12-30T05:42:18.859090+00:00", "arm": "3.4.6-flag", "version": "HAProxy version 3.4.6-56332c5 2026/09/28 - https://haproxy.org/", "sha256": "1def2b84763e9454104ebfd82970eab4cd2fdf182a7c2584dcfab8d152a9ea5d", "config_sha256": "f768cf283f65f060c88968a8e46a5fdb4da6f3764cc5d55e2c8c6a91114c09a6"}
+{"utc": "2026-12-30T05:42:18.859440+00:00", "cmd": ["<build>/haproxy-3.4.6/haproxy", "-c", "-f", "<repo>/reference/close-check/results/config/3.4.6-flag.cfg"], "output": "proxy/3.4.6-flag.check.log"}
+{"utc": "2026-12-30T05:42:18.867760+00:00", "cmd": ["<build>/haproxy-3.4.6/haproxy", "-db", "-f", "<repo>/reference/close-check/results/config/3.4.6-flag.cfg"], "output": "proxy/3.4.6-flag.log"}
+{"utc": "2026-12-30T05:42:18.931734+00:00", "arm": "3.4.11", "version": "HAProxy version 3.4.11-d76dac1 2026/12/23 - https://haproxy.org/", "sha256": "f63f3cbff77ab1f19fac5dee0826171e794aed8c829585f88c6363f317075bfc", "config_sha256": "a7fc100d3dea790c193090c3661adb04096b875b403b47e1da2a5a08bd486de8"}
+{"utc": "2026-12-30T05:42:18.932016+00:00", "cmd": ["<build>/haproxy-3.4.11/haproxy", "-c", "-f", "<repo>/reference/close-check/results/config/3.4.11.cfg"], "output": "proxy/3.4.11.check.log"}
+{"utc": "2026-12-30T05:42:18.940168+00:00", "cmd": ["<build>/haproxy-3.4.11/haproxy", "-db", "-f", "<repo>/reference/close-check/results/config/3.4.11.cfg"], "output": "proxy/3.4.11.log"}
+{"utc": "2026-12-30T05:42:18.999225+00:00", "arm": "3.4.11-flag", "version": "HAProxy version 3.4.11-d76dac1 2026/12/23 - https://haproxy.org/", "sha256": "f63f3cbff77ab1f19fac5dee0826171e794aed8c829585f88c6363f317075bfc", "config_sha256": "48f36c9a98c233c01ee1a46914b0416c849fedb293bebeac5ad093bdd2fb5fb4"}
+{"utc": "2026-12-30T05:42:18.999443+00:00", "cmd": ["<build>/haproxy-3.4.11/haproxy", "-c", "-f", "<repo>/reference/close-check/results/config/3.4.11-flag.cfg"], "output": "proxy/3.4.11-flag.check.log"}
+{"utc": "2026-12-30T05:42:19.007871+00:00", "cmd": ["<build>/haproxy-3.4.11/haproxy", "-db", "-f", "<repo>/reference/close-check/results/config/3.4.11-flag.cfg"], "output": "proxy/3.4.11-flag.log"}
+{"utc": "2026-12-30T05:42:19.291164+00:00", "arm": "3.5.2", "version": "HAProxy version 3.5.2-796b07c 2026/12/23 - https://haproxy.org/", "sha256": "846bc295222840e699ff0867cc8521366cd0f99b18f07ea00b92a8cb86b78891", "config_sha256": "3c4be8a88bcbdd05fb08f3d684e4f60d21935b6a6a742cb1a5d13bf9dda61d90"}
+{"utc": "2026-12-30T05:42:19.291408+00:00", "cmd": ["<build>/haproxy-3.5.2/haproxy", "-c", "-f", "<repo>/reference/close-check/results/config/3.5.2.cfg"], "output": "proxy/3.5.2.check.log"}
+{"utc": "2026-12-30T05:42:19.309706+00:00", "cmd": ["<build>/haproxy-3.5.2/haproxy", "-db", "-f", "<repo>/reference/close-check/results/config/3.5.2.cfg"], "output": "proxy/3.5.2.log"}
+{"utc": "2026-12-30T05:42:19.672329+00:00", "trial": 1, "phase": "numbered", "order": ["3.4.6-flag", "3.4.11-flag", "3.4.11", "direct", "3.5.2", "3.4.6"]}
+{"utc": "2026-12-30T05:42:19.672810+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18802/events"], "output": "python/01_3.4.6-flag.txt"}
+{"utc": "2026-12-30T05:42:19.689206+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18804/events"], "output": "python/01_3.4.11-flag.txt"}
+{"utc": "2026-12-30T05:42:19.705209+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18803/events"], "output": "python/01_3.4.11.txt"}
+{"utc": "2026-12-30T05:42:19.722712+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18765/events"], "output": "python/01_direct.txt"}
+{"utc": "2026-12-30T05:42:19.738643+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18805/events"], "output": "python/01_3.5.2.txt"}
+{"utc": "2026-12-30T05:42:19.754836+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18801/events"], "output": "python/01_3.4.6.txt"}
+{"utc": "2026-12-30T05:42:21.998020+00:00", "trial": 2, "phase": "numbered", "order": ["3.4.6", "3.4.11-flag", "direct", "3.4.11", "3.5.2", "3.4.6-flag"]}
+{"utc": "2026-12-30T05:42:21.998265+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18801/events"], "output": "python/02_3.4.6.txt"}
+{"utc": "2026-12-30T05:42:22.013957+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18804/events"], "output": "python/02_3.4.11-flag.txt"}
+{"utc": "2026-12-30T05:42:22.029789+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18765/events"], "output": "python/02_direct.txt"}
+{"utc": "2026-12-30T05:42:22.046245+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18803/events"], "output": "python/02_3.4.11.txt"}
+{"utc": "2026-12-30T05:42:22.062457+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18805/events"], "output": "python/02_3.5.2.txt"}
+{"utc": "2026-12-30T05:42:22.078566+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18802/events"], "output": "python/02_3.4.6-flag.txt"}
+{"utc": "2026-12-30T05:42:24.332990+00:00", "trial": 3, "phase": "numbered", "order": ["3.4.6", "direct", "3.4.6-flag", "3.4.11-flag", "3.4.11", "3.5.2"]}
+{"utc": "2026-12-30T05:42:24.333202+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18801/events"], "output": "python/03_3.4.6.txt"}
+{"utc": "2026-12-30T05:42:24.349282+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18765/events"], "output": "python/03_direct.txt"}
+{"utc": "2026-12-30T05:42:24.366278+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18802/events"], "output": "python/03_3.4.6-flag.txt"}
+{"utc": "2026-12-30T05:42:24.388468+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18804/events"], "output": "python/03_3.4.11-flag.txt"}
+{"utc": "2026-12-30T05:42:24.406772+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18803/events"], "output": "python/03_3.4.11.txt"}
+{"utc": "2026-12-30T05:42:24.425322+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18805/events"], "output": "python/03_3.5.2.txt"}
+{"utc": "2026-12-30T05:42:26.711493+00:00", "trial": 4, "phase": "numbered", "order": ["3.4.11-flag", "3.5.2", "3.4.6-flag", "3.4.6", "3.4.11", "direct"]}
+{"utc": "2026-12-30T05:42:26.711778+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18804/events"], "output": "python/04_3.4.11-flag.txt"}
+{"utc": "2026-12-30T05:42:26.728365+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18805/events"], "output": "python/04_3.5.2.txt"}
+{"utc": "2026-12-30T05:42:26.746380+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18802/events"], "output": "python/04_3.4.6-flag.txt"}
+{"utc": "2026-12-30T05:42:26.763230+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18801/events"], "output": "python/04_3.4.6.txt"}
+{"utc": "2026-12-30T05:42:26.779420+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18803/events"], "output": "python/04_3.4.11.txt"}
+{"utc": "2026-12-30T05:42:26.796801+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18765/events"], "output": "python/04_direct.txt"}
+{"utc": "2026-12-30T05:42:29.013408+00:00", "trial": 5, "phase": "numbered", "order": ["direct", "3.4.11", "3.5.2", "3.4.11-flag", "3.4.6", "3.4.6-flag"]}
+{"utc": "2026-12-30T05:42:29.013607+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18765/events"], "output": "python/05_direct.txt"}
+{"utc": "2026-12-30T05:42:29.029926+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18803/events"], "output": "python/05_3.4.11.txt"}
+{"utc": "2026-12-30T05:42:29.045823+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18805/events"], "output": "python/05_3.5.2.txt"}
+{"utc": "2026-12-30T05:42:29.061801+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18804/events"], "output": "python/05_3.4.11-flag.txt"}
+{"utc": "2026-12-30T05:42:29.078203+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18801/events"], "output": "python/05_3.4.6.txt"}
+{"utc": "2026-12-30T05:42:29.094190+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18802/events"], "output": "python/05_3.4.6-flag.txt"}
+{"utc": "2026-12-30T05:42:31.299241+00:00", "trial": 6, "phase": "numbered", "order": ["3.4.6-flag", "3.4.6", "3.4.11", "3.4.11-flag", "direct", "3.5.2"]}
+{"utc": "2026-12-30T05:42:31.299419+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18802/events"], "output": "python/06_3.4.6-flag.txt"}
+{"utc": "2026-12-30T05:42:31.315502+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18801/events"], "output": "python/06_3.4.6.txt"}
+{"utc": "2026-12-30T05:42:31.331408+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18803/events"], "output": "python/06_3.4.11.txt"}
+{"utc": "2026-12-30T05:42:31.348054+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18804/events"], "output": "python/06_3.4.11-flag.txt"}
+{"utc": "2026-12-30T05:42:31.366519+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18765/events"], "output": "python/06_direct.txt"}
+{"utc": "2026-12-30T05:42:31.383441+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18805/events"], "output": "python/06_3.5.2.txt"}
+{"utc": "2026-12-30T05:42:33.625683+00:00", "trial": 7, "phase": "numbered", "order": ["direct", "3.5.2", "3.4.11-flag", "3.4.6-flag", "3.4.6", "3.4.11"]}
+{"utc": "2026-12-30T05:42:33.625871+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18765/events"], "output": "python/07_direct.txt"}
+{"utc": "2026-12-30T05:42:33.643292+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18805/events"], "output": "python/07_3.5.2.txt"}
+{"utc": "2026-12-30T05:42:33.661912+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18804/events"], "output": "python/07_3.4.11-flag.txt"}
+{"utc": "2026-12-30T05:42:33.680476+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18802/events"], "output": "python/07_3.4.6-flag.txt"}
+{"utc": "2026-12-30T05:42:33.703191+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18801/events"], "output": "python/07_3.4.6.txt"}
+{"utc": "2026-12-30T05:42:33.722742+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18803/events"], "output": "python/07_3.4.11.txt"}
+{"utc": "2026-12-30T05:42:35.965658+00:00", "trial": 8, "phase": "numbered", "order": ["direct", "3.4.6", "3.4.11", "3.5.2", "3.4.11-flag", "3.4.6-flag"]}
+{"utc": "2026-12-30T05:42:35.965829+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18765/events"], "output": "python/08_direct.txt"}
+{"utc": "2026-12-30T05:42:35.982927+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18801/events"], "output": "python/08_3.4.6.txt"}
+{"utc": "2026-12-30T05:42:35.998688+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18803/events"], "output": "python/08_3.4.11.txt"}
+{"utc": "2026-12-30T05:42:36.014496+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18805/events"], "output": "python/08_3.5.2.txt"}
+{"utc": "2026-12-30T05:42:36.030351+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18804/events"], "output": "python/08_3.4.11-flag.txt"}
+{"utc": "2026-12-30T05:42:36.046409+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18802/events"], "output": "python/08_3.4.6-flag.txt"}
+{"utc": "2026-12-30T05:42:38.284917+00:00", "trial": 9, "phase": "numbered", "order": ["3.4.11-flag", "3.5.2", "direct", "3.4.11", "3.4.6", "3.4.6-flag"]}
+{"utc": "2026-12-30T05:42:38.285786+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18804/events"], "output": "python/09_3.4.11-flag.txt"}
+{"utc": "2026-12-30T05:42:38.303171+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18805/events"], "output": "python/09_3.5.2.txt"}
+{"utc": "2026-12-30T05:42:38.319066+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18765/events"], "output": "python/09_direct.txt"}
+{"utc": "2026-12-30T05:42:38.335021+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18803/events"], "output": "python/09_3.4.11.txt"}
+{"utc": "2026-12-30T05:42:38.351041+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18801/events"], "output": "python/09_3.4.6.txt"}
+{"utc": "2026-12-30T05:42:38.366986+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18802/events"], "output": "python/09_3.4.6-flag.txt"}
+{"utc": "2026-12-30T05:42:40.553282+00:00", "trial": 10, "phase": "numbered", "order": ["3.5.2", "direct", "3.4.11-flag", "3.4.6-flag", "3.4.6", "3.4.11"]}
+{"utc": "2026-12-30T05:42:40.553508+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18805/events"], "output": "python/10_3.5.2.txt"}
+{"utc": "2026-12-30T05:42:40.569497+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18765/events"], "output": "python/10_direct.txt"}
+{"utc": "2026-12-30T05:42:40.585545+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18804/events"], "output": "python/10_3.4.11-flag.txt"}
+{"utc": "2026-12-30T05:42:40.601704+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18802/events"], "output": "python/10_3.4.6-flag.txt"}
+{"utc": "2026-12-30T05:42:40.617469+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18801/events"], "output": "python/10_3.4.6.txt"}
+{"utc": "2026-12-30T05:42:40.633389+00:00", "cmd": ["<python>/bin/python3", "<repo>/reference/close-check/sse_probe.py", "watch", "http://127.0.0.1:18803/events"], "output": "python/10_3.4.11.txt"}
+{"utc": "2026-12-30T05:42:43.358059+00:00", "complete": true}

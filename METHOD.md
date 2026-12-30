@@ -1,0 +1,38 @@
+# Method and limitations
+
+[Back to the results](README.md)
+
+## Test design
+
+- All observations came from one Linux x86-64 host using TCP loopback, plaintext HTTP/1.1 and chunked responses. Each HAProxy process used one thread in HTTP mode. All five proxies ran concurrently on separate loopback ports. All used the same routes, timeouts and logging. In both flag arms the only additional directive was `option http-no-delay` in defaults. The reference arm bypassed HAProxy.
+- The tested source archives were 3.4.6, 3.4.11 and 3.5.2 from haproxy.org. Local builds used TARGET=linux-glibc. The archive hashes were checked against upstream SHA-256 files. See [the build records](reference/build/) for the commands, compiler, output and binary hashes. The command record in [results/commands.jsonl](reference/results/commands.jsonl) identifies the executable used for each arm.
+- **Numbered SSE.** The original Python probe was reused unchanged. Each client requested /events. All 21 frames were sent individually with Content-Type text/event-stream. The deliberately batched /bunched route was never used. The run started six clients per round in a seeded shuffled order, spaced approximately 15 ms apart, with a shared threaded server. Each client measured elapsed time from before opening its request until it had read each full event and checked the sequence number. The client printed its trace afterwards. Times are rounded independently to 0.1 ms. Simultaneous-looking reads may differ by a fraction of a millisecond. These are application read times, not packet timestamps. All 60 streams delivered all 1,260 numbered events.
+- **Chat-shaped SSE.** HAProxy's unmodified dev/sse-latency program from 3.5.2 acted as both source and client for POST /v1/chat/completions, using a shared clock and text/event-stream with a UTF-8 charset parameter. This workload used 10 shuffled rounds per arm, one arm at a time, five concurrent requests per batch, 200 synthetic content updates per request, 5 ms target spacing, zero think time. The direct arm targeted the tool's own listener. Its internal short calibration was disabled for every arm. There were 300 complete requests and 60,000 synthetic content updates across all six arms, zero failed requests. Each batch log contains request lines and aggregate distributions. The native tool reports the first update separately, leaving 995 measurements per batch for delivery. Its emit-to-receive clock starts as the application queues a content chunk and ends when the client processes it. This includes application and system scheduling. It cannot isolate the time inside HAProxy. The native logs contain no individual timestamps for later tokens. The p95 calculation is per batch, then summarised by its median, with no pooling or subtraction of the direct arm.
+- **Connection close check.** The first Python test client stopped after reading event 21. The server logged 50 connection resets while reading the next request line after the responses. All events passed the client checks. The server log is preserved as recorded. A separate series added an explicit Connection close header and consumed the chunked response to EOF. The same 60 streams and 1,260 events were checked again with no server resets. The median longest pauses were 303.7 ms on 3.4.6 and 101.3 ms with the flag, 102.65 and 106.9 ms on 3.4.11, and 101.9 ms on 3.5.2. Direct was 103.1 ms. The additional series is reported separately in [close-check](reference/close-check/results/summary.csv). Its [changes to the probe](reference/close-check/probe-changes.diff) is documented in the diff.
+- **Scope.** The large difference on 3.4.6 was consistent in these conditions. The smaller differences among the other routes do not establish a winner. No vLLM server, browser rendering, GPU, TLS, HTTP/2, compression, Kubernetes or WAN was tested. No GPU savings, production latency or throughput claim follows. The actual SSE response header and patch level matter. The changelog dates the backport. This comparison did not run 3.4.7 or 3.4.8.
+
+## Reading the evidence
+
+A gap of 0.0 ms means the time between two reads rounded to zero. It cannot determine TCP packet boundaries. The observed grouping arose on the steady endpoint. The earlier bunched demonstration route is present in the Python source for comparison and was never selected by the runner.
+
+A client request in the chat workload is timed after it has been sent. The numbered workload starts its timer before opening the connection. Keep those numbers separate. Each chat batch has five first content updates and 995 subsequent updates. The chat logs preserve each request summary and the tool’s per-batch distributions. The individual timestamps of the subsequent updates are unavailable. The median of the reported p95s can be recomputed from these logs, but individual batch percentiles cannot be reconstructed from scratch.
+
+## Reproducibility
+
+The main runner generates the five HAProxy configurations. [Recorded configs](reference/results/config/) are compared byte for byte with the generated versions after every fresh series. The close check runs separately and uses the same five configurations. The seed is 304035. A fresh run writes to its own directory. Python optimisation is disabled to retain checks and subprocess waits in the captured harness.
+
+[The source pins](scripts/sources.sha256) are copies of the three upstream SHA-256 values collected for this run. [The build script](scripts/build.sh) builds the versions sequentially and compiles the upstream tool unmodified from the 3.5.2 source tree. Kernel and build environment details are in [the version records](reference/build/). Binary hashes may vary between installations.
+
+For debugging a new run, inspect main/proxy/*.log and main/python/source.log. The configuration check files may be empty on success. Compare command order in commands.jsonl and verify that the server reached the final event before investigating shutdown messages. The recorded control series is in [close-check](reference/close-check/results/).
+
+## Publication notes
+
+Only the build paths and interpreter paths in the two command manifests, the primary Python server log and four make logs have been normalised. The labels <code>&lt;repo&gt;/reference</code>, <code>&lt;build&gt;</code> and <code>&lt;python&gt;</code> stand for the original lab directory, source build root and interpreter prefix. All measurements, versions, configuration files, timings, request outputs, reset traces and CSV data have been retained. [SHA256SUMS](reference/SHA256SUMS) covers the public reference files. It checks local integrity. Two historical shell wrappers are superseded by the pinned build script.
+
+The optional [plot script](reference/plot.py) reproduces the reference chart only. Its labels describe the original first run and ten-round sample. Run it on a disposable copy of the reference directory with Matplotlib installed. Running it in place may change the figure bytes.
+
+## Upstream
+
+- [Official source archives for 3.4](https://www.haproxy.org/download/3.4/src/) and [3.5](https://www.haproxy.org/download/3.5/src/).
+- [Upstream tool documentation](https://github.com/haproxy/haproxy/blob/master/dev/sse-latency/README.txt). This link follows the development branch. For the tested implementation, use the dev/sse-latency directory in the pinned 3.5.2 tarball.
+- [Historical configuration reference](https://docs.haproxy.org/3.4/configuration.html) for option http-no-delay. This isolated experiment used the defaults section to vary a single setting. Assess the consequences for other traffic before changing a shared configuration.

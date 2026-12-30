@@ -1,0 +1,13 @@
+dummy OpenAI-like SSE server listening on 127.0.0.1:18766 (POST /v1/chat/completions)
+gw: sending 5 request(s) to 127.0.0.1:18801 (concurrency=5, tokens=200, think=0ms, delay=5ms) ...
+gw   0: ok  ttft=    82.61ms  emit-delay(first)=    80.94ms  tokens=200  wall=1.003s
+gw   1: ok  ttft=    82.63ms  emit-delay(first)=    80.94ms  tokens=200  wall=1.003s
+gw   4: ok  ttft=    86.92ms  emit-delay(first)=    85.22ms  tokens=200  wall=1.003s
+gw   3: ok  ttft=    82.67ms  emit-delay(first)=    80.98ms  tokens=200  wall=1.003s
+gw   2: ok  ttft=    82.64ms  emit-delay(first)=    80.96ms  tokens=200  wall=1.003s
+
+=== gateway: 5 requests, 5 ok, 0 failed, 1000 tokens ===
+TTFT (client)            n=5  mean=83.49ms  min=82.61ms  p50=82.64ms  p95=82.67ms  p99=82.67ms  max=86.92ms
+TTFT emit->recv(1st)     n=5  mean=81.81ms  min=80.94ms  p50=80.96ms  p95=80.98ms  p99=80.98ms  max=85.22ms
+inter-token (client)     n=995  mean=4.62ms  min=0.00ms  p50=0.00ms  p95=30.76ms  p99=90.40ms  max=90.99ms
+emit->recv (tokens)      n=995  mean=41.40ms  min=0.09ms  p50=40.29ms  p95=80.49ms  p99=85.45ms  max=85.83ms

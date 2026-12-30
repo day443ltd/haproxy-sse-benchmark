@@ -1,0 +1,5 @@
+haproxy-3.4.6.tar.gz: OK
+HAProxy version 3.4.6-56332c5 2026/09/28 - https://haproxy.org/
+Status: long-term supported branch - will stop receiving fixes around Q2 2031.
+Known bugs: http://www.haproxy.org/bugs/bugs-3.4.6.html
+Running on: Linux 6.18.64 #1 SMP Fri Nov 20 00:21:14 UTC 2026 x86_64

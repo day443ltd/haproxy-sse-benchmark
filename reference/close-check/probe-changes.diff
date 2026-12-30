@@ -1,0 +1,19 @@
+--- sse_probe.py	2026-12-30 05:40:46.271487138 +0000
++++ close-check/sse_probe.py	2026-12-30 05:41:57.473344614 +0000
+@@ -22,6 +22,7 @@
+         self.send_header("Content-Type", "text/event-stream")
+         self.send_header("Cache-Control", "no-store")
+         self.send_header("Transfer-Encoding", "chunked")
++        self.send_header("Connection", "close")
+         self.end_headers()
+         start = monotonic()
+         pending = bytearray()
+@@ -54,6 +55,8 @@
+             if data.strip() != f"data: {n}".encode() or end not in (b"\n", b"\r\n"):
+                 raise SystemExit(f"Missing or malformed event {n}")
+             times.append((monotonic() - started) * 1000)
++        if stream.read(1):
++            raise SystemExit("Unexpected data after final event")
+     print("event  elapsed_ms    gap_ms")
+     for i, t in enumerate(times):
+         gap = f"{t - times[i - 1]:.1f}" if i else "-"

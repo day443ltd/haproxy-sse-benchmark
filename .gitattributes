@@ -1,0 +1,4 @@
+* text=auto eol=lf
+reference/** -text
+*.png binary
+*.csv -text

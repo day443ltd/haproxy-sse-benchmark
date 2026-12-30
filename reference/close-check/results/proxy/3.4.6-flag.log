@@ -1,0 +1,11 @@
+[NOTICE]   (67) : Automatically setting global.maxconn to 8185.
+127.0.0.1:36164 [30/Dec/2026:05:42:19.779] local_sse numbers/numbered 0/0/0/2/2103 200 376 - - ---- 1/1/0/0/0 0/0 "GET /events HTTP/1.1"
+127.0.0.1:36178 [30/Dec/2026:05:42:22.168] local_sse numbers/numbered 0/0/0/1/2101 200 376 - - ---- 1/1/0/0/0 0/0 "GET /events HTTP/1.1"
+127.0.0.1:43718 [30/Dec/2026:05:42:24.480] local_sse numbers/numbered 0/0/0/3/2101 200 376 - - ---- 1/1/0/0/0 0/0 "GET /events HTTP/1.1"
+127.0.0.1:43734 [30/Dec/2026:05:42:26.829] local_sse numbers/numbered 0/0/0/0/2101 200 376 - - ---- 1/1/0/0/0 0/0 "GET /events HTTP/1.1"
+127.0.0.1:43740 [30/Dec/2026:05:42:29.185] local_sse numbers/numbered 0/0/0/0/2101 200 376 - - ---- 1/1/0/0/0 0/0 "GET /events HTTP/1.1"
+127.0.0.1:43744 [30/Dec/2026:05:42:31.372] local_sse numbers/numbered 0/0/0/1/2101 200 376 - - ---- 1/1/0/0/0 0/0 "GET /events HTTP/1.1"
+127.0.0.1:39072 [30/Dec/2026:05:42:33.829] local_sse numbers/numbered 0/0/0/0/2101 200 376 - - ---- 1/1/0/0/0 0/0 "GET /events HTTP/1.1"
+127.0.0.1:39084 [30/Dec/2026:05:42:36.111] local_sse numbers/numbered 0/0/0/0/2101 200 376 - - ---- 1/1/0/0/0 0/0 "GET /events HTTP/1.1"
+127.0.0.1:39090 [30/Dec/2026:05:42:38.435] local_sse numbers/numbered 0/0/0/0/2101 200 376 - - ---- 1/1/0/0/0 0/0 "GET /events HTTP/1.1"
+127.0.0.1:39106 [30/Dec/2026:05:42:40.673] local_sse numbers/numbered 0/0/0/0/2102 200 376 - - ---- 1/1/0/0/0 0/0 "GET /events HTTP/1.1"
